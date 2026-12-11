@@ -45,8 +45,8 @@ main{padding:28px;min-width:0;max-width:1500px;width:100%;margin:auto}.top{displ
 <div id="toast" class="toast hidden"></div>
 <script>
 /* Isi dua nilai ini setelah membuat project Supabase. Jangan bagikan service_role key. */
-const SUPABASE_URL = "GANTI_DENGAN_PROJECT_URL";
-const SUPABASE_ANON_KEY = "GANTI_DENGAN_ANON_PUBLIC_KEY";
+const SUPABASE_URL = "https://bfdjoprlfcqpzldeytno.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ZVjtad2h666SdP0mHi8DDg_WMoaxcGW";
 let sb=null, session=null, page="dashboard", rows=[], editing=null, signup=false, searchText="";
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
@@ -65,7 +65,7 @@ async function signOut(){await sb.auth.signOut()}
 const defs={
  transactions:{title:'Keuangan',table:'transactions',fields:[['type','Jenis','select',['income','expense']],['category','Kategori','text'],['amount','Nominal (Rp)','number'],['txn_date','Tanggal','date'],['description','Keterangan','text']],heads:['Tanggal','Jenis','Kategori','Nominal','Keterangan'],cells:r=>[r.txn_date,r.type==='income'?'Pemasukan':'Pengeluaran',r.category,money(r.amount),r.description||'']},
  products:{title:'Inventaris',table:'products',fields:[['name','Nama barang','text'],['sku','Kode / SKU','text'],['stock','Stok','number'],['buy_price','Harga modal','number'],['sell_price','Harga jual','number']],heads:['Nama barang','SKU','Stok','Harga modal','Harga jual'],cells:r=>[r.name,r.sku||'-',r.stock,money(r.buy_price),money(r.sell_price)]},
- contacts:{title:'Kontak usaha',table:'contacts',fields:[['name','Nama','text'],['kind','Jenis kontak','select',['customer','supplier']],['phone','Nomor telepon','text'],['email','Email','email'],['notes','Catatan','text']],heads:['Nama','Jenis','Telepon','Email','Catatan'],cells:r=>[r.name,r.kind==='customer'?'Pelanggan':'Pemasok',r.phone||'-',r.email||'-',r.notes||'-']}
+ contacts:{title:'Kontak usaha',table:'contacts',fields:[['name','Nama','text'],['kind','Jenis kontak','select',['customer','supplier']],['phone','Nomor telepon','text'],['email','Email','email'],['notes','Catatan','text']],heads:['Nama','Jenis','Telepon','Email','Catatasb_publishable_ZVjtad2h666SdP0mHi8DDg_WMoaxcGW?'Pelanggan':'Pemasok',r.phone||'-',r.email||'-',r.notes||'-']}
 };
 function navigate(p){page=p;searchText='';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('pageTitle').textContent=p==='dashboard'?'Dashboard':defs[p].title;load()}
 async function load(){if(!sb||!session)return;if(page==='dashboard'){await loadDashboard();return}let d=defs[page];let {data,error}=await sb.from(d.table).select('*').order('created_at',{ascending:false});if(error){toast(error.message);return}rows=data||[];renderTable()}
